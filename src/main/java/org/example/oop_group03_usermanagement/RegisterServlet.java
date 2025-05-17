@@ -1,0 +1,28 @@
+package org.example.oop_group03_usermanagement;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+public class RegisterServlet extends HttpServlet {
+
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+        String username = request.getParameter("username");
+        String password = request.getParameter("password");
+        String email = request.getParameter("email");
+
+        String line = email+", "+password+", "+username+"\n";
+
+        PrintWriter out = response.getWriter();
+        out.println(line);
+
+        FileWriter fw = new FileWriter("users.txt");
+    }
+
+}
