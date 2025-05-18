@@ -19,10 +19,12 @@ public class RegisterServlet extends HttpServlet {
 
         String line = email+", "+password+", "+username+"\n";
 
-        PrintWriter out = response.getWriter();
-        out.println(line);
+        String filePath = getServletContext().getRealPath("/users.txt");
 
-        FileWriter fw = new FileWriter("users.txt");
+        FileWriter fw = new FileWriter(filePath,true);
+
+        fw.write(line);
+        fw.close();
     }
 
 }
