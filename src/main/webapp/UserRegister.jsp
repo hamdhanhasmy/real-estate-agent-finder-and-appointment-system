@@ -65,12 +65,14 @@
                             <p>Already have an account? <a href="UserLogin.jsp" class="text-decoration-none">Sign in</a></p>
                         </div>
 
-                    </form>
+
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+</form>
 
 <script src="js/scripts.js"></script>
 <script>
