@@ -8,16 +8,17 @@
     <link rel ="stylesheet" href="CSS/bootstrap.min.css">
 </head>
 <body>
+
+<form action="login" method="post" class="needs-validation" novalidate>
 <div class="container mt-5">
     <div class="row justify-content-center">
         <div class="col-md-6">
             <div class="card shadow">
                 <div class="card-body">
                     <h2 class="card-title text-center mb-4">Login</h2>
-                    <form class="needs-validation" novalidate>
                         <div class="mb-3">
                             <label for="loginEmail" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="loginEmail" required>
+                            <input type="email" name="email" class="form-control" id="loginEmail" required>
                             <div class="invalid-feedback">
                                 Please provide a valid email.
                             </div>
@@ -25,7 +26,7 @@
 
                         <div class="mb-3">
                             <label for="loginPassword" class="form-label">Password</label>
-                            <input type="password" class="form-control" id="loginPassword" required>
+                            <input type="password" name="password" class="form-control" id="loginPassword" required>
                             <div class="invalid-feedback">
                                 Please enter your password.
                             </div>
@@ -41,12 +42,12 @@
                         <div class="text-center">
                             <a href="#">Forgot password?</a>
                         </div>
-                    </form>
                 </div>
             </div>
         </div>
     </div>
 </div>
+</form>
 
 <script src="js/scripts.js"></script>
 <script>

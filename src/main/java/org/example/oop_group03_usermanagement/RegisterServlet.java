@@ -19,7 +19,7 @@ public class RegisterServlet extends HttpServlet {
         String password = request.getParameter("password");
         String email = request.getParameter("email");
 
-        String line = "Email address: "+email+", Password: "+password+", Username: "+username+"\n";
+        String line = email+", "+password+", "+username+"\n";
 
         String filePath = "D:/Tinara Y1S2/OOP/OOP_Project/OOP_Group03_UserManagement/users.txt";
 
