@@ -8,17 +8,20 @@
     <link rel ="stylesheet" href="CSS/bootstrap.min.css">
 </head>
 <body>
+
+<form action="register" method="post" class="needs-validation" novalidate>
+
 <div class="container mt-5">
     <div class="row justify-content-center">
         <div class="col-md-6">
             <div class="card shadow">
                 <div class="card-body">
                     <h2 class="card-title text-center mb-4">Register New User</h2>
-                    <form class="needs-validation" novalidate>
+
                         <div class="row">
                             <div class="mb-3">
                                 <label for="Username" class="form-label">Username</label>
-                                <input type="text" class="form-control" id="Username" required>
+                                <input type="text" name="username" class="form-control" id="Username" required>
 
                             </div>
 
@@ -26,7 +29,7 @@
 
                         <div class="mb-3">
                             <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="email" required>
+                            <input type="email" name="email" class="form-control" id="email" required>
                             <div class="invalid-feedback">
                                 Please provide a valid email.
                             </div>
@@ -34,7 +37,7 @@
 
                         <div class="mb-3">
                             <label for="password" class="form-label">Password</label>
-                            <input type="password" class="form-control" id="password" minlength="8" required>
+                            <input type="password" name="password" class="form-control" id="password" minlength="8" required>
                             <div class="invalid-feedback">
                                 Password must be at least 8 characters.
                             </div>
