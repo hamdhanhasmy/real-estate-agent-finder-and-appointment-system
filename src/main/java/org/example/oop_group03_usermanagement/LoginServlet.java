@@ -21,7 +21,7 @@ public class LoginServlet extends HttpServlet {
         String email = request.getParameter("email");
         String password = request.getParameter("password");
 
-        BufferedReader br = new BufferedReader(new FileReader(getServletContext().getRealPath("D:/Tinara Y1S2/OOP/OOP_Project/OOP_Group03_UserManagement/users.txt")));
+        BufferedReader br = new BufferedReader(new FileReader(getServletContext().getRealPath("/files/users.txt")));
 
         String line;
         boolean found = false;

@@ -21,7 +21,7 @@ public class RegisterServlet extends HttpServlet {
 
         String line = email+", "+password+", "+username+"\n";
 
-        String filePath = "D:/Tinara Y1S2/OOP/OOP_Project/OOP_Group03_UserManagement/users.txt";
+        String filePath = getServletContext().getRealPath("/files/users.txt");
 
         FileWriter fw = new FileWriter(filePath,true);
 
