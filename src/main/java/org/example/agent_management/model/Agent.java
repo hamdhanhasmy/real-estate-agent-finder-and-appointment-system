@@ -1,6 +1,6 @@
 package org.example.agent_management.model;
 
-public class Agent {
+public class Agent implements Comparable<Agent> {
     private String agentId;
     private String fullName;
     private String location;
