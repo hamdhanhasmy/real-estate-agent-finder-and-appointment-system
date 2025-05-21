@@ -74,4 +74,4 @@
     <p>This is the main dashboard for RealEstateFinder. Use the navigation bar to access different sections.</p>
 </div>
 </body>
-</html>A
+</html>

@@ -1,4 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page import="com.example.appointment_management.AppointmentManagement" %>
+<%@ page import="com.example.appointment_management.model.Appointment" %>
 <html>
 <head>
     <title>Real Estate Agent Finder - Edit Appointment</title>
@@ -114,37 +116,33 @@
     <h2>Edit Appointment</h2>
     <div class="form-container">
         <%
-            // Get the appointment ID from the request parameter
             String appointmentId = request.getParameter("appointmentId");
-            String agentId = "";
-            String date = "";
-            String time = "";
-
-            // Hardcoded sample data (replace with database fetch later)
-            if ("A001".equals(appointmentId)) {
-                agentId = "AG001";
-                date = "2025-05-20";
-                time = "10:00";
-            } else if ("A002".equals(appointmentId)) {
-                agentId = "AG002";
-                date = "2025-05-22";
-                time = "14:00";
-            }
+            AppointmentManagement appointmentManagement = new AppointmentManagement();
+            Appointment appointment = appointmentManagement.getAppointmentById(appointmentId);
+            if (appointment == null) {
+        %>
+        <p>Appointment not found.</p>
+        <a href="appointment.jsp">Back to Appointments</a>
+        <%
+        } else {
         %>
         <form action="EditAppointmentServlet" method="post">
-            <input type="hidden" name="appointmentId" value="<%= appointmentId %>">
+            <input type="hidden" name="appointmentId" value="<%= appointment.getAppointmentId() %>">
             <label for="agentid">Agent ID</label>
-            <input type="text" id="agentid" name="agentid" value="<%= agentId %>" readonly>
+            <input type="text" id="agentid" name="agentid" value="<%= appointment.getAgentId() %>" readonly>
 
             <label for="date">Date</label>
-            <input type="date" id="date" name="date" value="<%= date %>" required>
+            <input type="date" id="date" name="date" value="<%= appointment.getDate() %>" required>
 
             <label for="time">Time</label>
-            <input type="time" id="time" name="time" value="<%= time %>" required>
+            <input type="time" id="time" name="time" value="<%= appointment.getTime() %>" required>
 
             <button type="submit">Save Changes</button>
             <button type="button" class="cancel-button" onclick="window.location.href='appointment.jsp'">Cancel</button>
         </form>
+        <%
+            }
+        %>
     </div>
 </div>
 </body>

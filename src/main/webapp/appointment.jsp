@@ -1,4 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page import="com.example.appointment_management.AppointmentManagement" %>
+<%@ page import="com.example.appointment_management.model.Appointment" %>
+<%@ page import="java.util.List" %>
 <html>
 <head>
     <title>Real Estate Agent Finder - Appointment Management</title>
@@ -157,6 +160,15 @@
         .delete-button:hover {
             background-color: #c0392b;
         }
+        /* Message Styling */
+        .message {
+            color: #2ecc71;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .error {
+            color: #e74c3c;
+        }
     </style>
 </head>
 <body>
@@ -186,6 +198,17 @@
     <!-- New Appointment Button -->
     <a href="bookAppointment.jsp" class="new-appointment">New Appointment</a>
 
+    <!-- Display Message -->
+    <%
+        String message = (String) request.getAttribute("message");
+        if (message != null) {
+            String messageClass = message.contains("successfully") ? "message" : "message error";
+    %>
+    <div class="<%= messageClass %>"><%= message %></div>
+    <%
+        }
+    %>
+
     <!-- Tabbed Interface -->
     <div class="tab-container">
         <!-- Tab Buttons -->
@@ -193,6 +216,12 @@
             <button class="tab-button active" onclick="openTab('calendarView')">Calendar View</button>
             <button class="tab-button" onclick="openTab('listView')">List View</button>
         </div>
+
+        <!-- Fetch Appointments -->
+        <%
+            AppointmentManagement appointmentManagement = new AppointmentManagement();
+            List<Appointment> appointments = appointmentManagement.readAppointments();
+        %>
 
         <!-- Calendar View Tab -->
         <div id="calendarView" class="tab-content active">
@@ -245,7 +274,17 @@
                     <td>18</td>
                     <td>19</td>
                     <td>20
-                        <div class="appointment">10:00 AM - Agent AG001</div>
+                        <%
+                            for (Appointment appointment : appointments) {
+                                if (appointment.getDate().getYear() == 2025 &&
+                                        appointment.getDate().getMonthValue() == 5 &&
+                                        appointment.getDate().getDayOfMonth() == 20) {
+                        %>
+                        <div class="appointment"><%= appointment.getTime() %> - Agent <%= appointment.getAgentId() %></div>
+                        <%
+                                }
+                            }
+                        %>
                     </td>
                     <td>21</td>
                     <td>22</td>
@@ -281,22 +320,20 @@
                 </tr>
                 </thead>
                 <tbody>
+                <%
+                    for (Appointment appointment : appointments) {
+                %>
                 <tr>
-                    <td>A001</td>
-                    <td>AG001</td>
-                    <td>2025-05-20</td>
-                    <td>10:00 AM</td>
-                    <td><a href="editAppointment.jsp?appointmentId=A001" class="edit-button">Edit</a></td>
-                    <td><a href="DeleteAppointmentServlet?appointmentId=A001" class="delete-button" onclick="return confirm('Are you sure you want to delete this appointment?')">Delete</a></td>
+                    <td><%= appointment.getAppointmentId() %></td>
+                    <td><%= appointment.getAgentId() %></td>
+                    <td><%= appointment.getDate() %></td>
+                    <td><%= appointment.getTime() %></td>
+                    <td><a href="editAppointment.jsp?appointmentId=<%= appointment.getAppointmentId() %>" class="edit-button">Edit</a></td>
+                    <td><a href="DeleteAppointmentServlet?appointmentId=<%= appointment.getAppointmentId() %>" class="delete-button" onclick="return confirm('Are you sure you want to delete this appointment?')">Delete</a></td>
                 </tr>
-                <tr>
-                    <td>A002</td>
-                    <td>AG002</td>
-                    <td>2025-05-22</td>
-                    <td>2:00 PM</td>
-                    <td><a href="editAppointment.jsp?appointmentId=A002" class="edit-button">Edit</a></td>
-                    <td><a href="DeleteAppointmentServlet?appointmentId=A002" class="delete-button" onclick="return confirm('Are you sure you want to delete this appointment?')">Delete</a></td>
-                </tr>
+                <%
+                    }
+                %>
                 </tbody>
             </table>
         </div>
