@@ -13,10 +13,6 @@
         <div class="col-md-8">
             <div class="card shadow">
                 <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h2 class="mb-0">Update Profile</h2>
-                        <img src="https://via.placeholder.com/100" class="rounded-circle" width="100" height="100">
-                    </div>
 
                     <form class="needs-validation" novalidate>
                         <div class="row">
@@ -39,11 +35,6 @@
                         <div class="mb-3">
                             <label for="phone" class="form-label">Phone</label>
                             <input type="tel" class="form-control" id="phone" value="1234567890">
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="photo" class="form-label">Profile Photo</label>
-                            <input class="form-control" type="file" id="photo">
                         </div>
 
                         <div class="d-grid gap-2 d-md-flex justify-content-md-end">

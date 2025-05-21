@@ -68,3 +68,12 @@
 </script>
 </body>
 </html>
+
+<%
+    String error = request.getParameter("error");
+    if ("true".equals(error)) {
+%>
+<div class="alert alert-danger">Invalid email or password. Please try again.</div>
+<%
+    }
+%>

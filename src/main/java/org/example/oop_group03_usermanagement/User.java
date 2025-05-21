@@ -1,14 +1,24 @@
 package org.example.oop_group03_usermanagement;
 
 public class User {
+    private String userId;
     private String email;
     private String password;
     private String Username;
 
-    public User(String email, String password, String username) {
+    public User(String userId, String email, String password, String username) {
+        this.userId = userId;
         this.email = email;
         this.password = password;
         Username = username;
+    }
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
     }
 
     public String getEmail() {
@@ -33,5 +43,10 @@ public class User {
 
     public void setUsername(String username) {
         Username = username;
+    }
+
+    public String printingText()
+    {
+        return userId+", "+email+", "+password+", "+Username+"\n";
     }
 }

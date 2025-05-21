@@ -26,8 +26,8 @@ public class ProfileUpdateServlet extends HttpServlet{
         String newUsername = req.getParameter("username");
         String newPassword = req.getParameter("password");
 
-        User updatedUser = new User(currentUser.getEmail(), newPassword, newUsername);
-        UserFileHandler fileHandler = new UserFileHandler(getServletContext());
+        User updatedUser = new User(currentUser.getUserId(), currentUser.getEmail(), newPassword, newUsername);
+        UserManager fileHandler = new UserManager(getServletContext());
 
         fileHandler.updateUser(currentUser.getEmail(), updatedUser);
 

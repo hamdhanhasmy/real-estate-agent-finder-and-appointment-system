@@ -16,4 +16,8 @@
         <welcome-file>UserProfileUpdate.jsp</welcome-file>
     </welcome-file-list>
 
+    <welcome-file-list>
+        <welcome-file>UserDashboard.jsp</welcome-file>
+    </welcome-file-list>
+
 </web-app>

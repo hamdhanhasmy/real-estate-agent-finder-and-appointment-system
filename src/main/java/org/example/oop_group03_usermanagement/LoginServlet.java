@@ -7,10 +7,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
+import java.util.ArrayList;
 
 @WebServlet("/login")
 
@@ -18,39 +16,34 @@ public class LoginServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-        String email = request.getParameter("email");
-        String password = request.getParameter("password");
+        String email = request.getParameter("email").trim();
+        String password = request.getParameter("password").trim();
 
-        BufferedReader br = new BufferedReader(new FileReader(getServletContext().getRealPath("/files/users.txt")));
+        System.out.println("LoginServlet started");
+        System.out.println("Email entered: " +email);
+        System.out.println("Attempting to read users...");
 
-        String line;
-        boolean found = false;
-        String name = "";
+        UserManager fileHandler = new UserManager(getServletContext());
+        ArrayList<User> users = fileHandler.ReadUsers();
 
-        while ((line = br.readLine()) != null)
+        System.out.println("Loaded users: " + users.size());
+
+        for(int i=0;i<users.size();i++)
         {
-            String[] parts = line.split(", ");
+            User user = users.get(i);
 
-            if (parts[0].equals(email) && parts[1].equals(password))
+            System.out.println("Checking user: " + user.getEmail());
+
+            if(user.getEmail().equals(email) && user.getPassword().equals(password))
             {
-                found = true;
-                name = parts[2];
-                break;
+                HttpSession session = request.getSession();
+                session.setAttribute("user", user);
+                response.sendRedirect("UserDashboard.jsp");
+                return;
             }
         }
-        br.close();
 
-        if(found)
-        {
-            HttpSession session = request.getSession();
-            session.setAttribute("email", email);
-            session.setAttribute("name", name);
-            response.sendRedirect("UserProfileUpdate.jsp");
-        }
-        else
-        {
-            response.sendRedirect("UserLogin.jsp? error=true");
-        }
+        response.sendRedirect("UserLogin.jsp?error=true");
     }
 
 }

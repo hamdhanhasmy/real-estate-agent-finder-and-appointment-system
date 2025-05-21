@@ -6,9 +6,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import java.io.FileWriter;
 import java.io.IOException;
-import java.io.PrintWriter;
 
 @WebServlet("/register")
 public class RegisterServlet extends HttpServlet {
@@ -18,17 +16,12 @@ public class RegisterServlet extends HttpServlet {
         String username = request.getParameter("username");
         String password = request.getParameter("password");
         String email = request.getParameter("email");
+        String userId = "U" +System.currentTimeMillis();
 
-        String line = email+", "+password+", "+username+"\n";
+        User newUser = new User(userId, username, password, email);
+        UserManager userManager = new UserManager(getServletContext());
 
-        String filePath = getServletContext().getRealPath("/files/users.txt");
-
-        FileWriter fw = new FileWriter(filePath,true);
-
-        System.out.println("Saving to file: "+filePath);
-
-        fw.write(line);
-        fw.close();
+        userManager.saveUser(newUser);
 
         response.sendRedirect("UserLogin.jsp");
     }
