@@ -15,16 +15,34 @@ public class Property {
         this.agentName = agentName;
     }
 
-    public int getId() { return id; }
-    public String getTitle() { return title; }
-    public String getLocation() { return location; }
-    public double getPrice() { return price; }
-    public String getAgentName() { return agentName; }
+    public int getId() {
+        return id;
+    }
+    public String getTitle() {
+        return title;
+    }
+    public String getLocation() {
+        return location;
+    }
+    public double getPrice() {
+        return price;
+    }
+    public String getAgentName() {
+        return agentName;
+    }
 
-    public void setTitle(String title) { this.title = title; }
-    public void setLocation(String location) { this.location = location; }
-    public void setPrice(double price) { this.price = price; }
-    public void setAgentName(String agentName) { this.agentName = agentName; }
+    public void setTitle(String title) {
+        this.title = title;
+    }
+    public void setLocation(String location) {
+        this.location = location;
+    }
+    public void setPrice(double price) {
+        this.price = price;
+    }
+    public void setAgentName(String agentName) {
+        this.agentName = agentName;
+    }
 
     @Override
     public String toString() {
