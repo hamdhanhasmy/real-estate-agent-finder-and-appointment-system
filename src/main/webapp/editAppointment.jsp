@@ -76,9 +76,17 @@
             border-radius: 4px;
             cursor: pointer;
             font-size: 16px;
+            margin-right: 10px;
         }
         .form-container button:hover {
             background-color: #16a085;
+        }
+        .form-container .cancel-button {
+            background-color: #7f8c8d;
+            color: white;
+        }
+        .form-container .cancel-button:hover {
+            background-color: #6c7a89;
         }
     </style>
 </head>
@@ -94,7 +102,7 @@
         <a href="index.jsp">Dashboard</a>
         <a href="#properties">Properties</a>
         <a href="appointment.jsp">Appointments</a>
-        <a href="#clients">Clients</a>
+        <a href="#users">Users</a>
     </div>
     <div class="nav-right">
         <a href="#agent-portal">Agent Portal</a>
@@ -135,6 +143,7 @@
             <input type="time" id="time" name="time" value="<%= time %>" required>
 
             <button type="submit">Save Changes</button>
+            <button type="button" class="cancel-button" onclick="window.location.href='appointment.jsp'">Cancel</button>
         </form>
     </div>
 </div>

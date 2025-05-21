@@ -61,8 +61,7 @@
         <a href="index.jsp">Dashboard</a>
         <a href="#properties">Properties</a>
         <a href="appointment.jsp">Appointments</a>
-        <a href="#clients">Clients</a>
-        <a href="#clients">Agents</a>
+        <a href="#users">Users</a>
     </div>
     <div class="nav-right">
         <a href="#agent-portal">Agent Portal</a>
@@ -75,4 +74,4 @@
     <p>This is the main dashboard for RealEstateFinder. Use the navigation bar to access different sections.</p>
 </div>
 </body>
-</html>
+</html>A

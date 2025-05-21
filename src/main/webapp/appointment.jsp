@@ -136,17 +136,26 @@
         .list-table tr:nth-child(even) {
             background-color: #f9f9f9;
         }
-        /* Edit Button Styling */
-        .edit-button {
-            background-color: #1abc9c;
-            color: white;
+        /* Edit and Delete Button Styling */
+        .edit-button, .delete-button {
             padding: 5px 10px;
             text-decoration: none;
             border-radius: 3px;
             font-size: 14px;
         }
+        .edit-button {
+            background-color: #1abc9c;
+            color: white;
+        }
         .edit-button:hover {
             background-color: #16a085;
+        }
+        .delete-button {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .delete-button:hover {
+            background-color: #c0392b;
         }
     </style>
 </head>
@@ -162,7 +171,7 @@
         <a href="index.jsp">Dashboard</a>
         <a href="#properties">Properties</a>
         <a href="appointment.jsp">Appointments</a>
-        <a href="#clients">Clients</a>
+        <a href="#users">Users</a>
     </div>
     <div class="nav-right">
         <a href="#agent-portal">Agent Portal</a>
@@ -268,6 +277,7 @@
                     <th>Date</th>
                     <th>Time</th>
                     <th>Edit</th>
+                    <th>Delete</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -277,6 +287,7 @@
                     <td>2025-05-20</td>
                     <td>10:00 AM</td>
                     <td><a href="editAppointment.jsp?appointmentId=A001" class="edit-button">Edit</a></td>
+                    <td><a href="DeleteAppointmentServlet?appointmentId=A001" class="delete-button" onclick="return confirm('Are you sure you want to delete this appointment?')">Delete</a></td>
                 </tr>
                 <tr>
                     <td>A002</td>
@@ -284,6 +295,7 @@
                     <td>2025-05-22</td>
                     <td>2:00 PM</td>
                     <td><a href="editAppointment.jsp?appointmentId=A002" class="edit-button">Edit</a></td>
+                    <td><a href="DeleteAppointmentServlet?appointmentId=A002" class="delete-button" onclick="return confirm('Are you sure you want to delete this appointment?')">Delete</a></td>
                 </tr>
                 </tbody>
             </table>
