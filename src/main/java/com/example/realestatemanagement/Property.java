@@ -46,6 +46,7 @@ public class Property {
 
     @Override
     public String toString() {
+
         return id + "|" + title + "|" + location + "|" + price + "|" + agentName;
     }
 
