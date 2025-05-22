@@ -10,7 +10,7 @@ public class UserManager {
 
    public UserManager(ServletContext servletContext)
    {
-       String path = servletContext.getRealPath("/WEB-INF/users.txt");
+       String path = servletContext.getRealPath("/WEB-INF/data/users.txt");
        this.file = new File(path);
 
        if(!file.exists())
@@ -116,5 +116,15 @@ public class UserManager {
        return false;
    }
 
+   public void overriteUsers(ArrayList<User> users) throws IOException
+   {
+       FileWriter fw = new FileWriter(file,false);
+       for(int i=0; i<users.size(); i++)
+       {
+           User user = users.get(i);
+           fw.write(user.printingText().trim()+"\n");
+       }
+       fw.close();
+   }
 
 }

@@ -70,9 +70,9 @@
                     </form>
 
                     <div class="text-center mt-4">
-                        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">
-                            Delete Account
-                        </button>
+                        <form action="deleteAccount" method="post" onsubmit="return confirm('Are you sure you want to delete your account?');">
+                            <button type="submit" class="btn btn-danger">Delete Account</button>
+                        </form>
                     </div>
 
                 </div>
