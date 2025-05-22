@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PropertyManager {
-    // ✅ Set to your absolute path (use forward slashes `/`)
     private static final String FILE_PATH = "C:/Users/thish/Desktop/property management/Real-Estate-Management/properties.txt";
 
     public List<Property> getAllProperties() {
