@@ -1,5 +1,6 @@
 package org.example.oop_group03_usermanagement;
 
+import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -16,7 +17,17 @@ public class RegisterServlet extends HttpServlet {
         String username = request.getParameter("username");
         String password = request.getParameter("password");
         String email = request.getParameter("email");
-        String userId = "U" +System.currentTimeMillis();
+
+        ServletContext context = getServletContext();
+        UserManager u1 = new UserManager(context);
+        String userId = u1.generateUserId();
+
+
+        if(u1.emailExists(email))
+        {
+            response.sendRedirect("UserRegister.jsp?error=email_exists");
+            return;
+        }
 
         User newUser = new User(userId, username, password, email);
         UserManager userManager = new UserManager(getServletContext());

@@ -26,7 +26,10 @@
     <div class="row justify-content-center mt-4">
         <div class="col-md-6 d-grid gap-3">
             <a href="UserProfileUpdate.jsp" class="btn btn-outline-primary btn-lg">Update Profile</a>
-            <a href="UserLogin.jsp" class="btn btn-outline-danger btn-lg">Logout</a>
+            <a href="agentList.jsp" class="btn btn-outline-primary btn-lg">Find an Agent</a>
+            <a href="PropertyList.jsp" class="btn btn-outline-primary btn-lg">Find Properties</a>
+            <a href="UserLogin.jsp" class="btn btn-outline-danger btn-lg">Logout</a>\
+
         </div>
     </div>
 </div>

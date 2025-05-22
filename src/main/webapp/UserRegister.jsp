@@ -9,6 +9,19 @@
 </head>
 <body>
 
+<%
+    String error = request.getParameter("error");
+    if ("email_exists".equals(error)) {
+%>
+<div class="alert alert-danger">This email is already registered. Please use a different one.</div>
+<%
+} else if ("true".equals(error)) {
+%>
+<div class="alert alert-danger">Registration failed due to server error. Please try again.</div>
+<%
+    }
+%>
+
 <form action="register" method="post" class="needs-validation" novalidate>
 
 <div class="container mt-5">
@@ -58,7 +71,6 @@
                             <p>Already have an account? <a href="UserLogin.jsp" class="text-decoration-none">Sign in</a></p>
                         </div>
 
-
                 </div>
             </div>
         </div>
@@ -85,3 +97,4 @@
 </script>
 </body>
 </html>
+

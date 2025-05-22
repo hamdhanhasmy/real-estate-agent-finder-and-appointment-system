@@ -44,7 +44,7 @@ public class UserManager {
            String[] data = line.trim().split(",\\s*");
 
            if(data.length == 4) {
-               users.add(new User(data[0].trim(), data[1].trim(), data[2].trim(), data[3].trim()));
+               users.add(new User(data[0].trim(), data[3].trim(), data[2].trim(), data[1].trim()));
            }
        }
        br.close();
@@ -73,4 +73,48 @@ public class UserManager {
        }
        fw.close();
    }
+
+   public String generateUserId() throws IOException
+   {
+       ArrayList<User> users = ReadUsers();
+       int maxId = 1000;
+
+       for(int i=0; i<users.size(); i++)
+       {
+           User user = users.get(i);
+
+           try{
+               String idNum = user.getUserId().substring(1);
+               int id = Integer.parseInt(idNum);
+
+               if(id > maxId)
+               {
+                   maxId = id;
+               }
+
+           }
+           catch(Exception e){
+
+           }
+       }
+       return "U" +(maxId+1);
+   }
+
+   public boolean emailExists(String email) throws IOException
+   {
+       ArrayList<User> users = ReadUsers();
+
+       for(int i=0; i<users.size(); i++)
+       {
+           User user = users.get(i);
+
+           if(user.getEmail().equals(email.trim()))
+           {
+               return true;
+           }
+       }
+       return false;
+   }
+
+
 }

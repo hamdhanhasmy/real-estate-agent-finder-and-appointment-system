@@ -32,7 +32,8 @@ public class LoginServlet extends HttpServlet {
         {
             User user = users.get(i);
 
-            System.out.println("Checking user: " + user.getEmail());
+            System.out.println("Checking user: " + user.getEmail()+"password: "+user.getPassword());
+            System.out.println("Email entered: " + email+"password: "+password);
 
             if(user.getEmail().equals(email) && user.getPassword().equals(password))
             {

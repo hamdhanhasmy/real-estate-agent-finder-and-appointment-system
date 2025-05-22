@@ -6,11 +6,11 @@ public class User {
     private String password;
     private String Username;
 
-    public User(String userId, String email, String password, String username) {
+    public User(String userId, String email, String password, String Username) {
         this.userId = userId;
         this.email = email;
         this.password = password;
-        Username = username;
+        this.Username = Username;
     }
 
     public String getUserId() {

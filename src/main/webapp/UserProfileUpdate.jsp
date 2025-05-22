@@ -66,7 +66,15 @@
                         <div class="d-grid gap-2 d-md-flex justify-content-md-end">
                             <button class="btn btn-primary" type="submit">Change Password</button>
                         </div>
+
                     </form>
+
+                    <div class="text-center mt-4">
+                        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">
+                            Delete Account
+                        </button>
+                    </div>
+
                 </div>
             </div>
         </div>
