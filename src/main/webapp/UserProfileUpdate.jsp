@@ -24,18 +24,6 @@
 
                         </div>
 
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="email" value="john@example.com" required>
-                            <div class="invalid-feedback">
-                                Please provide a valid email.
-                            </div>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="phone" class="form-label">Phone</label>
-                            <input type="tel" class="form-control" id="phone" value="1234567890">
-                        </div>
 
                         <div class="d-grid gap-2 d-md-flex justify-content-md-end">
                             <button class="btn btn-secondary me-md-2" type="button">Cancel</button>
