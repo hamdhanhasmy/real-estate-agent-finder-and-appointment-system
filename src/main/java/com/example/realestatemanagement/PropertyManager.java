@@ -22,7 +22,7 @@ public class PropertyManager {
 
         return properties;
     }
-
+    //add property
     public void addProperty(Property property) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_PATH, true))) {
             writer.write(toLine(property));
@@ -31,7 +31,7 @@ public class PropertyManager {
             e.printStackTrace();
         }
     }
-
+    //update property
     public void updateProperty(Property updatedProperty) {
         List<Property> all = getAllProperties();
 
@@ -48,7 +48,7 @@ public class PropertyManager {
             e.printStackTrace();
         }
     }
-
+    //delete property
     public void deleteProperty(int id) {
         List<Property> all = getAllProperties();
 
@@ -63,7 +63,7 @@ public class PropertyManager {
             e.printStackTrace();
         }
     }
-
+    //search
     public Property getPropertyById(int id) {
         for (Property p : getAllProperties()) {
             if (p.getId() == id) return p;
@@ -80,7 +80,7 @@ public class PropertyManager {
         }
         return result;
     }
-
+    //Id
     public int getNextId() {
         int maxId = 0;
         for (Property p : getAllProperties()) {
@@ -88,11 +88,11 @@ public class PropertyManager {
         }
         return maxId + 1;
     }
-
+    //print object
     private String toLine(Property p) {
         return p.getId() + "|" + p.getTitle() + "|" + p.getLocation() + "|" + p.getPrice() + "|" + p.getAgentName();
     }
-
+    //object
     private Property fromLine(String line) {
         try {
             String[] parts = line.split("\\|");
@@ -102,6 +102,7 @@ public class PropertyManager {
                     parts[2],
                     Double.parseDouble(parts[3]),
                     parts[4]
+
             );
         } catch (Exception e) {
             e.printStackTrace();
