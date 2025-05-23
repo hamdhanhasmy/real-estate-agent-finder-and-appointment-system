@@ -88,11 +88,11 @@ public class PropertyManager {
         }
         return maxId + 1;
     }
-    //print object
+    //text file
     private String toLine(Property p) {
         return p.getId() + "|" + p.getTitle() + "|" + p.getLocation() + "|" + p.getPrice() + "|" + p.getAgentName();
     }
-    //object
+
     private Property fromLine(String line) {
         try {
             String[] parts = line.split("\\|");
