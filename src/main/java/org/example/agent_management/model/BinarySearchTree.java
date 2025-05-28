@@ -10,9 +10,34 @@ public class BinarySearchTree {
         this.root = null;
     }
 
+    // Node class to store agent data
+    public static class Node {
+        private Agent agent;      // Complete agent object
+        public Node left;         // Left child
+        public Node right;        // Right child
+
+        public Node(Agent agent) {
+            this.agent = agent;
+            this.left = null;
+            this.right = null;
+        }
+
+        public Agent getAgent() {
+            return agent;
+        }
+
+        // Display node information
+        public void display() {
+            System.out.println("Agent ID: " + agent.getAgentId() +
+                    ", Name: " + agent.getFullName() +
+                    ", Location: " + agent.getLocation() +
+                    ", Contact: " + agent.getContactNumber());
+        }
+    }
+
     // Insert a new agent into the tree
-    public void insert(int agentId, double rating) {
-        Node newNode = new Node(agentId, rating);
+    public void insert(Agent agent) {
+        Node newNode = new Node(agent);
 
         if (root == null) {
             root = newNode;
@@ -26,7 +51,7 @@ public class BinarySearchTree {
             parent = current;
 
             // Go left if agent ID is smaller
-            if (agentId < current.agentId) {
+            if (agent.getAgentId() < current.agent.getAgentId()) {
                 current = current.left;
                 if (current == null) {
                     parent.left = newNode;
@@ -49,11 +74,11 @@ public class BinarySearchTree {
         Node current = root;
 
         while (current != null) {
-            if (current.agentId == agentId) {
+            if (current.agent.getAgentId() == agentId) {
                 return current;
             }
 
-            if (agentId < current.agentId) {
+            if (agentId < current.agent.getAgentId()) {
                 current = current.left;
             } else {
                 current = current.right;
@@ -70,9 +95,9 @@ public class BinarySearchTree {
         boolean isLeftChild = true;
 
         // Find the node to delete
-        while (current != null && current.agentId != agentId) {
+        while (current != null && current.agent.getAgentId() != agentId) {
             parent = current;
-            if (agentId < current.agentId) {
+            if (agentId < current.agent.getAgentId()) {
                 isLeftChild = true;
                 current = current.left;
             } else {

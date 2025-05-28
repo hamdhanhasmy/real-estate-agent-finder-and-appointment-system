@@ -5,6 +5,8 @@ import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.example.agent_management.model.Node;
+
 public class AgentManagement {
     // Directory paths
     private static final String DATA_DIRECTORY = "G:\\Sem 2\\OOP\\OOP Project\\OOP_test\\agent_data";
@@ -23,7 +25,7 @@ public class AgentManagement {
                 try {
                     Agent agent = loadFromFile(file);
                     if (agent != null) {
-                        agentTree.insert(agent.getAgentId(), 0.0);
+                        agentTree.insert(agent);
                     }
                 } catch (IOException e) {
                     e.printStackTrace();
@@ -93,7 +95,7 @@ public class AgentManagement {
         }
 
         saveToFile(agent);
-        agentTree.insert(agent.getAgentId(), 0.0);
+        agentTree.insert(agent);
     }
 
     // Check if agent exists
@@ -146,17 +148,7 @@ public class AgentManagement {
         List<Node> nodes = agentTree.getAll();
 
         for (Node node : nodes) {
-            Path filePath = Paths.get(DATA_DIRECTORY, "agent_" + node.agentId + ".txt");
-            if (Files.exists(filePath)) {
-                try {
-                    Agent agent = loadFromFile(filePath.toFile());
-                    if (agent != null) {
-                        agents.add(agent);
-                    }
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
+            agents.add(node.getAgent());
         }
         return agents;
     }
