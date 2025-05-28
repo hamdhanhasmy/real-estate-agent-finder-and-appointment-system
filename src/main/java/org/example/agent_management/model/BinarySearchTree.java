@@ -3,109 +3,168 @@ package org.example.agent_management.model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class BinarySearchTree<T extends Comparable<T>> {
+public class BinarySearchTree {
     private Node root;
 
-    private class Node {
-        T data;
-        Node left, right;
-
-        Node(T data) {
-            this.data = data;
-            left = right = null;
-        }
+    public BinarySearchTree() {
+        this.root = null;
     }
 
-    public void insert(T data) {
-        root = insertRec(root, data);
-    }
+    // Insert a new agent into the tree
+    public void insert(int agentId, double rating) {
+        Node newNode = new Node(agentId, rating);
 
-    private Node insertRec(Node root, T data) {
         if (root == null) {
-            return new Node(data);
+            root = newNode;
+            return;
         }
 
-        int comparison = data.compareTo(root.data);
-        if (comparison < 0) {
-            root.left = insertRec(root.left, data);
-        } else if (comparison > 0) {
-            root.right = insertRec(root.right, data);
+        Node current = root;
+        Node parent;
+
+        while (true) {
+            parent = current;
+
+            // Go left if agent ID is smaller
+            if (agentId < current.agentId) {
+                current = current.left;
+                if (current == null) {
+                    parent.left = newNode;
+                    return;
+                }
+            }
+            // Go right if agent ID is larger
+            else {
+                current = current.right;
+                if (current == null) {
+                    parent.right = newNode;
+                    return;
+                }
+            }
         }
-
-        return root;
     }
 
-    public T find(T data) {
-        return findRec(root, data);
-    }
+    // Find an agent by ID
+    public Node find(int agentId) {
+        Node current = root;
 
-    private T findRec(Node root, T data) {
-        if (root == null || data == null) {
-            return null;
-        }
-
-        int comparison = data.compareTo(root.data);
-        if (comparison == 0) {
-            return root.data;
-        }
-
-        return comparison < 0 ? findRec(root.left, data) : findRec(root.right, data);
-    }
-
-    public boolean exists(T data) {
-        return findRec(root, data) != null;
-    }
-
-    public void delete(T data) {
-        root = deleteRec(root, data);
-    }
-
-    private Node deleteRec(Node root, T data) {
-        if (root == null) {
-            return null;
-        }
-
-        int comparison = data.compareTo(root.data);
-        if (comparison < 0) {
-            root.left = deleteRec(root.left, data);
-        } else if (comparison > 0) {
-            root.right = deleteRec(root.right, data);
-        } else {
-            // Node with only one child or no child
-            if (root.left == null) {
-                return root.right;
-            } else if (root.right == null) {
-                return root.left;
+        while (current != null) {
+            if (current.agentId == agentId) {
+                return current;
             }
 
-            // Node with two children: Get the inorder successor
-            root.data = minValue(root.right);
-            root.right = deleteRec(root.right, root.data);
+            if (agentId < current.agentId) {
+                current = current.left;
+            } else {
+                current = current.right;
+            }
         }
 
-        return root;
+        return null;
     }
 
-    private T minValue(Node root) {
-        T minv = root.data;
-        while (root.left != null) {
-            minv = root.left.data;
-            root = root.left;
+    // Delete an agent by ID
+    public boolean delete(int agentId) {
+        Node current = root;
+        Node parent = root;
+        boolean isLeftChild = true;
+
+        // Find the node to delete
+        while (current != null && current.agentId != agentId) {
+            parent = current;
+            if (agentId < current.agentId) {
+                isLeftChild = true;
+                current = current.left;
+            } else {
+                isLeftChild = false;
+                current = current.right;
+            }
         }
-        return minv;
+
+        if (current == null) {
+            return false; // Node not found
+        }
+
+        // Case 1: Leaf node (no children)
+        if (current.left == null && current.right == null) {
+            if (current == root) {
+                root = null;
+            } else if (isLeftChild) {
+                parent.left = null;
+            } else {
+                parent.right = null;
+            }
+        }
+        // Case 2: Node with one child
+        else if (current.right == null) { // Only left child
+            if (current == root) {
+                root = current.left;
+            } else if (isLeftChild) {
+                parent.left = current.left;
+            } else {
+                parent.right = current.left;
+            }
+        }
+        else if (current.left == null) { // Only right child
+            if (current == root) {
+                root = current.right;
+            } else if (isLeftChild) {
+                parent.left = current.right;
+            } else {
+                parent.right = current.right;
+            }
+        }
+        // Case 3: Node with two children
+        else {
+            Node successor = getSuccessor(current);
+
+            if (current == root) {
+                root = successor;
+            } else if (isLeftChild) {
+                parent.left = successor;
+            } else {
+                parent.right = successor;
+            }
+
+            successor.left = current.left;
+        }
+
+        return true;
     }
 
-    public List<T> getAll() {
-        List<T> items = new ArrayList<>();
-        inorderTraversal(root, items);
-        return items;
+    // Get the successor (smallest node in right subtree)
+    private Node getSuccessor(Node node) {
+        Node successorParent = node;
+        Node successor = node;
+        Node current = node.right;
+
+        while (current != null) {
+            successorParent = successor;
+            successor = current;
+            current = current.left;
+        }
+
+        if (successor != node.right) {
+            successorParent.left = successor.right;
+            successor.right = node.right;
+        }
+
+        return successor;
     }
 
-    private void inorderTraversal(Node root, List<T> items) {
-        if (root != null) {
-            inorderTraversal(root.left, items);
-            items.add(root.data);
-            inorderTraversal(root.right, items);
+    // Get all agents in order
+    public List<Node> getAll() {
+        List<Node> nodes = new ArrayList<>();
+        inOrderTraversal(root, nodes);
+        return nodes;
+    }
+
+    // In-order traversal to get all nodes
+    private void inOrderTraversal(Node node, List<Node> nodes) {
+        if (node != null) {
+            inOrderTraversal(node.left, nodes);
+            nodes.add(node);
+            inOrderTraversal(node.right, nodes);
         }
     }
 }

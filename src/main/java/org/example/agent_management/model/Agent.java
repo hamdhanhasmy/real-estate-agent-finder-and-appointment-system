@@ -1,7 +1,7 @@
 package org.example.agent_management.model;
 
-public class Agent implements Comparable<Agent> {
-    private String agentId;
+public class Agent {
+    private int agentId;
     private String fullName;
     private String location;
     private String contactNumber;
@@ -10,7 +10,7 @@ public class Agent implements Comparable<Agent> {
     public Agent() {}
 
     // Parameterized constructor
-    public Agent(String agentId, String fullName, String location, String contactNumber) {
+    public Agent(int agentId, String fullName, String location, String contactNumber) {
         this.agentId = agentId;
         this.fullName = fullName;
         this.location = location;
@@ -18,11 +18,11 @@ public class Agent implements Comparable<Agent> {
     }
 
     // Getters and Setters
-    public String getAgentId() {
+    public int getAgentId() {
         return agentId;
     }
 
-    public void setAgentId(String agentId) {
+    public void setAgentId(int agentId) {
         this.agentId = agentId;
     }
 
