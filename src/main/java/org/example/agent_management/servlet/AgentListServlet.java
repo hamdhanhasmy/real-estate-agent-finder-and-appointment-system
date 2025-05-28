@@ -9,6 +9,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.example.agent_management.util.SelectionSort;
+
 import java.io.IOException;
 import java.util.List;
 
@@ -19,15 +21,21 @@ public class AgentListServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        String searchId = request.getParameter("searchId");
+        String searchIdStr = request.getParameter("searchId");
         String sortBy = request.getParameter("sortBy");
 
         List<Agent> agents;
 
         // Handle search
-        if (searchId != null && !searchId.trim().isEmpty()) {
-            Agent agent = AgentManagement.loadAgent(searchId);
-            agents = agent != null ? List.of(agent) : List.of();
+        if (searchIdStr != null && !searchIdStr.trim().isEmpty()) {
+            try {
+                int searchId = Integer.parseInt(searchIdStr.trim());
+                Agent agent = AgentManagement.loadAgent(searchId);
+                agents = agent != null ? List.of(agent) : List.of();
+            } catch (NumberFormatException e) {
+                agents = List.of();
+                request.setAttribute("error", "Invalid search ID format");
+            }
         } else {
             agents = AgentManagement.getAllAgents();
             if ("rating".equals(sortBy)) {
@@ -37,7 +45,7 @@ public class AgentListServlet extends HttpServlet {
 
         // Add ratings to request
         for (Agent agent : agents) {
-            double rating = ReviewManagement.getAverageRating(agent.getAgentId());
+            double rating = ReviewManagement.calculateAgentRating(agent.getAgentId());
             request.setAttribute("rating_" + agent.getAgentId(), String.format("%.1f", rating));
         }
 

@@ -18,17 +18,22 @@ public class UpdateAgentServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         List<Agent> allAgents = AgentManagement.getAllAgents();
-        List<String> agentIdList = new ArrayList<>();
+        List<Integer> agentIdList = new ArrayList<>();
         for (Agent a : allAgents) {
             agentIdList.add(a.getAgentId());
         }
         request.setAttribute("agentIdList", agentIdList);
 
-        String agentId = request.getParameter("agentId");
-        if (agentId != null && !agentId.trim().isEmpty()) {
-            Agent agent = AgentManagement.loadAgent(agentId);
-            if (agent != null) {
-                request.setAttribute("agent", agent);
+        String agentIdStr = request.getParameter("agentId");
+        if (agentIdStr != null && !agentIdStr.trim().isEmpty()) {
+            try {
+                int agentId = Integer.parseInt(agentIdStr);
+                Agent agent = AgentManagement.loadAgent(agentId);
+                if (agent != null) {
+                    request.setAttribute("agent", agent);
+                }
+            } catch (NumberFormatException e) {
+                request.setAttribute("error", "Invalid agent ID format");
             }
         }
         request.getRequestDispatcher("/updateAgent.jsp").forward(request, response);
@@ -37,19 +42,24 @@ public class UpdateAgentServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String agentId = request.getParameter("agentId");
+        String agentIdStr = request.getParameter("agentId");
         String fullName = request.getParameter("fullName");
         String location = request.getParameter("location");
         String contactNumber = request.getParameter("contactNumber");
 
-        if (agentId != null && !agentId.trim().isEmpty()) {
-            AgentManagement.updateAgent(
-                    agentId.trim(),
-                    (fullName != null) ? fullName.trim() : "",
-                    (location != null) ? location.trim() : "",
-                    (contactNumber != null) ? contactNumber.trim() : ""
-            );
+        if (agentIdStr != null && !agentIdStr.trim().isEmpty()) {
+            try {
+                int agentId = Integer.parseInt(agentIdStr);
+                AgentManagement.updateAgent(
+                        agentId,
+                        (fullName != null) ? fullName.trim() : "",
+                        (location != null) ? location.trim() : "",
+                        (contactNumber != null) ? contactNumber.trim() : ""
+                );
+                response.sendRedirect("updateAgent?agentId=" + agentId);
+            } catch (NumberFormatException e) {
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid agent ID format");
+            }
         }
-        response.sendRedirect("updateAgent?agentId=" + agentId);
     }
 }

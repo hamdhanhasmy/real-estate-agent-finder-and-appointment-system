@@ -17,21 +17,26 @@ public class AgentProfileServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        String agentId = request.getParameter("id");
+        String agentIdStr = request.getParameter("id");
 
-        if (agentId == null || agentId.trim().isEmpty()) {
+        if (agentIdStr == null || agentIdStr.trim().isEmpty()) {
             response.sendRedirect("agentList");
             return;
         }
 
-        Agent agent = AgentManagement.loadAgent(agentId);
+        try {
+            int agentId = Integer.parseInt(agentIdStr);
+            Agent agent = AgentManagement.loadAgent(agentId);
 
-        if (agent == null) {
-            response.sendError(HttpServletResponse.SC_NOT_FOUND, "Agent not found");
-            return;
+            if (agent == null) {
+                response.sendError(HttpServletResponse.SC_NOT_FOUND, "Agent not found");
+                return;
+            }
+
+            request.setAttribute("agent", agent);
+            request.getRequestDispatcher("/agentProfile.jsp").forward(request, response);
+        } catch (NumberFormatException e) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid agent ID format");
         }
-
-        request.setAttribute("agent", agent);
-        request.getRequestDispatcher("/agentProfile.jsp").forward(request, response);
     }
 }

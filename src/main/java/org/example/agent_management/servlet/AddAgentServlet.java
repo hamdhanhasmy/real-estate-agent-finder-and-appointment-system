@@ -16,40 +16,53 @@ public class AddAgentServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        // Get parameters from request
-        String agentId = request.getParameter("agentId");
-        String fullName = request.getParameter("fullName");
-        String location = request.getParameter("location");
-        String contactNumber = request.getParameter("contactNumber");
-
-        /* Validate agentId length (3-8 characters)
-        if (agentId == null || agentId.length() < 3 || agentId.length() > 8) {
-            response.setContentType("application/json");
-            response.getWriter().write("{\"error\": \"Agent ID must be between 3 and 8 characters\"}");
-            return;
-        } */
-
-        // Check if agent already exists
-        if (AgentManagement.agentExists(agentId)) {
-            response.setContentType("application/json");
-            response.getWriter().write("{\"error\": \"Agent ID already exists\"}");
-            return;
-        }
-
-        // Create new Agent object
-        Agent agent = new Agent(agentId, fullName, location, contactNumber);
+        response.setContentType("application/json");
 
         try {
-            // Save agent data to file
+            // Get parameters from request
+            String agentIdStr = request.getParameter("agentId");
+            String fullName = request.getParameter("fullName");
+            String location = request.getParameter("location");
+            String contactNumber = request.getParameter("contactNumber");
+
+            // Validate required fields
+            if (agentIdStr == null || agentIdStr.trim().isEmpty() ||
+                    fullName == null || fullName.trim().isEmpty() ||
+                    location == null || location.trim().isEmpty() ||
+                    contactNumber == null || contactNumber.trim().isEmpty()) {
+                response.getWriter().write("{\"error\": \"All fields are required\"}");
+                return;
+            }
+
+            // Parse agentId to integer
+            int agentId;
+            try {
+                agentId = Integer.parseInt(agentIdStr.trim());
+            } catch (NumberFormatException e) {
+                response.getWriter().write("{\"error\": \"Agent ID must be a valid number\"}");
+                return;
+            }
+
+            // Check if agent already exists
+            if (AgentManagement.agentExists(agentId)) {
+                response.getWriter().write("{\"error\": \"Agent ID already exists\"}");
+                return;
+            }
+
+            // Create new Agent object
+            Agent agent = new Agent(agentId, fullName.trim(), location.trim(), contactNumber.trim());
+
+            // Save agent data
             AgentManagement.saveAgent(agent);
 
             // Send success response
-            response.setContentType("application/json");
             response.getWriter().write("{\"success\": true, \"message\": \"Agent added successfully\"}");
 
-        } catch (IOException e) {
-            response.setContentType("application/json");
-            response.getWriter().write("{\"error\": \"Failed to save agent data: " + e.getMessage() + "\"}");
+        } catch (Exception e) {
+            // Log the error
+            e.printStackTrace();
+            // Send error response
+            response.getWriter().write("{\"error\": \"Failed to save agent: " + e.getMessage() + "\"}");
         }
     }
 }

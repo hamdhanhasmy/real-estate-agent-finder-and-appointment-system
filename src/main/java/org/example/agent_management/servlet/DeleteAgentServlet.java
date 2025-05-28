@@ -16,11 +16,14 @@ public class DeleteAgentServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("application/json");
-        String agentId = request.getParameter("agentId");
-        if (agentId != null && !agentId.trim().isEmpty()) {
+        String agentIdStr = request.getParameter("agentId");
+        if (agentIdStr != null && !agentIdStr.trim().isEmpty()) {
             try {
-                AgentManagement.deleteAgent(agentId.trim());
+                int agentId = Integer.parseInt(agentIdStr.trim());
+                AgentManagement.deleteAgent(agentId);
                 response.getWriter().write("{\"success\": true, \"message\": \"Agent deleted successfully\"}");
+            } catch (NumberFormatException e) {
+                response.getWriter().write("{\"error\": \"Invalid agent ID format\"}");
             } catch (Exception e) {
                 response.getWriter().write("{\"error\": \"Failed to delete agent: " + e.getMessage() + "\"}");
             }
